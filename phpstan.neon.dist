@@ -5,6 +5,28 @@ parameters:
     scanFiles:
         - vendor/opis/closure/src/SerializableClosure.php
     inferPrivatePropertyTypeFromConstructor: true
-    treatPhpDocTypesAsCertain: true
+    # Callers are not type-checked at runtime, so PHPDoc-typed input still needs guards.
+    treatPhpDocTypesAsCertain: false
     parallel:
         maximumNumberOfProcesses: 1
+    # Existing @var generics that PHPStan 2 cannot prove. Lower the counts as they
+    # are fixed; never raise them.
+    ignoreErrors:
+        - identifier: varTag.nativeType
+          path: src/Option/Option.php
+          count: 5
+        - identifier: varTag.nativeType
+          path: src/Result/Err.php
+          count: 2
+        - identifier: varTag.nativeType
+          path: src/Result/Ok.php
+          count: 2
+        - identifier: varTag.nativeType
+          path: src/Result/Result.php
+          count: 9
+        # proc_get_status() can return false on PHP 7.4 only, so the guards look
+        # redundant when PHPStan runs on PHP 8 and are unmatched on 7.4.
+        - identifier: function.alreadyNarrowedType
+          path: src/Async/AsyncFuture.php
+          count: 5
+          reportUnmatched: false
