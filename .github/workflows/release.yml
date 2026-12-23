@@ -40,10 +40,14 @@ jobs:
         run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
 
       - name: Update Packagist
-        if: ${{ secrets.PACKAGIST_TOKEN != '' }}
         env:
           PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
         run: |
-          curl -X POST "https://packagist.org/api/update-package?username=gabrielalmir&apiToken=${PACKAGIST_TOKEN}" \
+          if [ -z "$PACKAGIST_TOKEN" ]; then
+            echo "::notice::PACKAGIST_TOKEN is not set; skipping the Packagist update."
+            exit 0
+          fi
+
+          curl --fail-with-body -X POST "https://packagist.org/api/update-package?username=gabrielalmir&apiToken=${PACKAGIST_TOKEN}" \
             -H "Content-Type: application/json" \
             -d '{"repository":{"url":"https://github.com/gabrielalmir/maybe"}}'
