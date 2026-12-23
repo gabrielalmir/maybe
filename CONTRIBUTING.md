@@ -17,6 +17,12 @@ composer install
 
 ## Running Checks
 
+Format the code (CI runs `composer format:check`):
+
+```bash
+composer format
+```
+
 Run static analysis:
 
 ```bash
@@ -39,12 +45,13 @@ composer test:async
 
 Pull requests should:
 
+- Use a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) title in English, such as `fix(schema): reject empty keys`. CI checks it.
 - Explain the problem being solved.
 - Keep changes focused and reviewable.
 - Avoid public API changes unless clearly justified.
 - Preserve Composer autoload behavior.
 - Avoid mandatory framework-specific dependencies.
-- Include tests or documentation updates when behavior changes.
+- Include tests for every behavior change, and documentation updates when needed.
 
 ## Documentation Expectations
 

@@ -6,6 +6,8 @@ Guidance for AI coding agents (Claude Code, Cursor, Copilot, etc.) working in th
 
 `Maybe` is a small, dependency-light PHP library providing five primitives: `Option<T>`, `Result<T, E>`, `Schema`, `DTO`, `Async`. It targets PHP `>=7.4`, including Windows and legacy CodeIgniter 3 applications. See `README.md` and `docs/` for user-facing documentation, and `website/` for the published docs site (VitePress, EN + PT-BR).
 
+Code, tests, commits and PRs follow the `code-standards` skill: Conventional Commits in English and a test for every behavior change. Before a PR, run `composer format` (PHP-CS-Fixer), `composer lint` (PHPStan), `composer test` (Pest) and `composer test:async`.
+
 ## Hard constraints
 
 - **PHP `>=7.4` syntax only.** No constructor property promotion, no enums, no named arguments, no readonly properties, no union return types beyond what 7.4 supports. Check `composer.json` (`require.php`) before assuming a newer feature is safe.
