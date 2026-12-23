@@ -30,4 +30,3 @@ interface SchemaInterface
      */
     public function transform(callable $transform): SchemaInterface;
 }
-
