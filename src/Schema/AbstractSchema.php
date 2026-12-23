@@ -35,4 +35,3 @@ abstract class AbstractSchema implements SchemaInterface
         return new TransformSchema($this, $transform);
     }
 }
-

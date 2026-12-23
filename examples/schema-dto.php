@@ -33,8 +33,7 @@ final class CustomerRegistrationDTO extends DTO
         int $birthYear,
         Option $phoneNumber,
         bool $acceptsMarketing
-    )
-    {
+    ) {
         $this->fullName = $fullName;
         $this->email = $email;
         $this->birthYear = $birthYear;

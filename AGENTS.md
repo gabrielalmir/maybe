@@ -21,6 +21,8 @@ PHP may be missing locally: check `which php`. If something cannot run, say so i
 - `tests/<Module>/`: Pest; `tests/Async/run.php`: standalone async runner; `examples/`: runnable scripts
 - `docs/` (long-form guides) and `website/` (VitePress) are separate content: change only the one the task is about
 
+Code, tests, commits and PRs follow the `code-standards` skill: Conventional Commits in English and a test for every behavior change. Before a PR, run `composer format` (PHP-CS-Fixer), `composer lint` (PHPStan), `composer test` (Pest) and `composer test:async`.
+
 ## Hard constraints
 
 - PHP 7.4 syntax only: no constructor promotion, enums, `match` expressions, named arguments, readonly or union types.

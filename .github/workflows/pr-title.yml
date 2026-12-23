@@ -1,0 +1,39 @@
+name: PR title
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate Conventional Commits title
+        uses: amannn/action-semantic-pull-request@v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            perf
+            test
+            docs
+            build
+            ci
+            chore
+            style
+            revert
+          subjectPattern: ^(?![A-Z]).*[^.\s]$
+          subjectPatternError: |
+            The subject "{subject}" must start in lowercase and must not end with a period.
+          # GitHub suggests the commit message, not the PR title, when squashing a single commit.
+          validateSingleCommit: true

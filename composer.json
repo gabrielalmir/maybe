@@ -35,10 +35,13 @@
     },
     "require-dev": {
         "phpstan/phpstan": "^1.12 || ^2.0",
+        "friendsofphp/php-cs-fixer": "^3.95",
         "pestphp/pest": "^1.23"
     },
     "scripts": {
         "lint": "phpstan analyse --memory-limit=1G --no-progress --debug",
+        "format": "php-cs-fixer fix",
+        "format:check": "php-cs-fixer fix --dry-run --diff",
         "test": "pest --configuration phpunit.xml.dist",
         "test:async": "php tests/Async/run.php",
         "qa": [

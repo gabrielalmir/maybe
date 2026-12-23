@@ -24,4 +24,3 @@ final class ValidationException extends LogicException
         return $this->errors;
     }
 }
-
