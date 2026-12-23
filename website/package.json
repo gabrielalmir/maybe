@@ -8,7 +8,7 @@
     "docs:preview": "vitepress preview"
   },
   "devDependencies": {
-    "shiki": "^2.5.0",
+    "shiki": "^4.6.1",
     "vitepress": "^1.6.3"
   }
 }
